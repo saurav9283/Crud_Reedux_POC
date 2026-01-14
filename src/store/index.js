@@ -16,9 +16,20 @@ const persistedAuthReducer = persistReducer(
   authReducer
 );
 
+const usersPersistConfig = {
+  key: "users",
+  storage,
+  whitelist: ["users", "editIndex"],
+};
+
+const persistedUserReducer = persistReducer(
+  usersPersistConfig,
+  userReducer
+);
+
 export const store = configureStore({
   reducer: {
-    users: userReducer,
+    users: persistedUserReducer,
     auth: persistedAuthReducer,
   },
 });

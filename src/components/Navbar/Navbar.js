@@ -1,17 +1,14 @@
 import { useState } from "react";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 // import { logout } from "../../features/auth/authSlice";
 import { useNavigate } from "react-router-dom";
 import { logout } from "../../features/auth/authSlice";
 
 const Navbar = () => {
   const dispatch = useDispatch();
-  const navigate = useNavigate();
   const [showProfile, setShowProfile] = useState(false);
-
-  const currentUser = JSON.parse(
-    localStorage.getItem("currentUser")
-  );
+  const  currentUser = useSelector((state) => state.auth.currentUser)
+  // console.log('currentUser: ', currentUser);
 
   const handleLogout = () => {
     dispatch(logout());

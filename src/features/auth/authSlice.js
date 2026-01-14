@@ -1,7 +1,5 @@
 import { createSlice } from "@reduxjs/toolkit";
 
-const tokenFromStorage = localStorage.getItem("token");
-
 const authSlice = createSlice({
   name: "auth",
   initialState: {
