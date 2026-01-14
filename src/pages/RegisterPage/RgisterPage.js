@@ -4,7 +4,6 @@ import { AuthBackgroundImage } from "../../lib/images";
 const RegisterPage = () => {
   return (
     <div className="min-h-screen flex">
-      
       <div
         className="hidden md:flex w-1/2 bg-cover bg-center"
         style={{ backgroundImage: `url('${AuthBackgroundImage}')` }}

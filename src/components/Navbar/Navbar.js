@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { useDispatch } from "react-redux";
-import { logout } from "../../features/auth/authSlice";
+// import { logout } from "../../features/auth/authSlice";
 import { useNavigate } from "react-router-dom";
+import { logout } from "../../features/auth/authSlice";
 
 const Navbar = () => {
   const dispatch = useDispatch();
@@ -14,8 +15,7 @@ const Navbar = () => {
 
   const handleLogout = () => {
     dispatch(logout());
-    localStorage.removeItem("currentUser");
-    navigate("/login");
+
   };
 
   return (

@@ -1,53 +1,38 @@
-import React, { useState } from 'react'
-import { useDispatch } from 'react-redux';
+import React, { useEffect, useState } from 'react'
+import { useDispatch, useSelector } from 'react-redux';
 import { login } from "../../features/auth/authSlice";
 import { useNavigate } from 'react-router-dom';
 import { emailValidate } from '../../services/userService';
+import { loginUser, clearAuthMessages } from "../../features/auth/authSlice";
+
 
 function LoginForm() {
     const dispatch = useDispatch();
     const navigate = useNavigate();
 
+    const { users, error, isAuthenticated } = useSelector(
+        (state) => state.auth
+    );
+
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
-    const [error, setError] = useState("");
 
     const handleLogin = () => {
-        setError("");
-        if (!email) {
-            setError("Email is required");
-            return;
-        }
-        if (!emailValidate(email)) {
-            setError("Please enter a valid email address");
-            return;
-        }
-        if (!password) {
-            setError("Password is required");
-            return;
-        }
-        const users = JSON.parse(localStorage.getItem("users")) || [];
+        // dispatch(clearAuthMessages());
+        if (!email) return alert("Email is required");
+        if (!emailValidate(email)) return alert("Invalid email address");
+        if (!password) return alert("Password is required");
 
-        const user = users.find(
-            (u) => u.email === email && u.password === password
-        );
-
-        if (!user) {
-            setError("Invalid email or password");
-            return;
-        }
-
-        const token =
-            "token_" + Math.random().toString(36).substring(2);
-
-        localStorage.setItem(
-            "currentUser",
-            JSON.stringify(user)
-        );
-
-        dispatch(login(token));
-        navigate("/users");
+        dispatch(loginUser({ email, password }));
     };
+
+    useEffect(() => {
+        if (isAuthenticated) {
+            navigate("/users");
+            dispatch(clearAuthMessages());
+        }
+    }, [isAuthenticated]);
+
     return (
         <div className="bg-white p-8 rounded-lg shadow-lg w-96">
             <h2 className="text-2xl font-bold mb-6 text-center">
